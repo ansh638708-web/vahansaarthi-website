@@ -31,7 +31,7 @@ create table if not exists public.bookings (
   updated_at    timestamptz not null default now(),
   name          text check (char_length(name) <= 100),
   phone         text not null check (phone ~ '^[6-9][0-9]{9}$'),
-  service       text not null check (service in ('full-time','part-time','occasion','airport','station','bus','outstation')),
+  service       text not null check (service in ('full-time','part-time','occasion','airport','station','bus','outstation','car-cleaning','driving-training')),
   city          text check (char_length(city) <= 80),
   pickup        text check (char_length(pickup) <= 200),
   drop_location text check (char_length(drop_location) <= 200),

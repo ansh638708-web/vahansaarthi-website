@@ -1,7 +1,8 @@
+import { useState } from 'react';
 import { Link } from 'react-router';
 import {
-  BadgeCheck, Bus, CalendarDays, Clock3, IndianRupee, MapPin, MessageCircle, Phone, Plane, Route, ShieldCheck,
-  Sparkles, TrainFront, UserCheck,
+  ArrowRight, BadgeCheck, Bus, CalendarDays, Clock3, Droplets, GraduationCap, IndianRupee, MapPin, MessageCircle, Phone, Plane,
+  Route, ShieldCheck, Sparkles, TrainFront, UserCheck,
 } from 'lucide-react';
 import Aurora from '@/components/Aurora';
 import SplitText from '@/components/SplitText';
@@ -9,9 +10,9 @@ import ShinyText from '@/components/ShinyText';
 import SpotlightCard from '@/components/SpotlightCard';
 import CountUp from '@/components/CountUp';
 import BookingForm from '@/components/BookingForm';
-import { CITIES, SERVICES, SITE, telLink, waLink } from '@/lib/site';
+import { CITIES, SERVICE_GROUPS, SERVICES, SITE, telLink, waLink } from '@/lib/site';
 
-const ICONS = { calendar: CalendarDays, clock: Clock3, sparkles: Sparkles, plane: Plane, train: TrainFront, bus: Bus, route: Route } as const;
+const ICONS = { calendar: CalendarDays, clock: Clock3, sparkles: Sparkles, plane: Plane, train: TrainFront, bus: Bus, route: Route, droplets: Droplets, graduation: GraduationCap } as const;
 
 const STEPS = [
   ['Tell us what you need', 'Fill the booking form or WhatsApp us with the service, city, date and time.'],
@@ -35,6 +36,63 @@ const FAQS = [
   ['Can I book for an airport, railway station or bus stand pickup?', 'Yes. Share your flight, train or bus details in the form and the driver will reach on time, even early in the morning or late at night.'],
   ['Can I book a full-time driver?', 'Yes. Choose "Full-time driver", select the duty hours and we will share suitable drivers for a monthly arrangement.'],
 ];
+
+function Services() {
+  const [group, setGroup] = useState<(typeof SERVICE_GROUPS)[number]['id']>('driver');
+  const g = SERVICE_GROUPS.find(x => x.id === group)!;
+  const list = SERVICES.filter(s => s.group === group);
+  return (
+    <section id="services" className="bg-sky-soft py-20">
+      <div className="mx-auto max-w-7xl px-4 md:px-6">
+        <div className="grid items-end gap-6 lg:grid-cols-[minmax(0,1fr)_auto]">
+          <div className="max-w-2xl">
+            <span className="text-sm font-bold tracking-wide text-saffron-2 uppercase">Our services</span>
+            <h2 className="mt-2 text-[clamp(30px,3.8vw,46px)] leading-tight font-extrabold tracking-tight text-ink">Everything your car needs, in one place</h2>
+            <p className="mt-3 text-[17px] text-slate-600">Professional drivers, on-time pickups, doorstep car cleaning and driving lessons in your own car, across {SITE.region}.</p>
+          </div>
+          <div role="tablist" aria-label="Service categories" className="flex max-w-full gap-1 overflow-x-auto rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm">
+            {SERVICE_GROUPS.map(x => (
+              <button key={x.id} role="tab" aria-selected={group === x.id} onClick={() => setGroup(x.id)}
+                className={`rounded-xl px-4 py-2.5 text-[15px] font-bold whitespace-nowrap transition ${group === x.id ? 'bg-ink text-white shadow' : 'text-slate-600 hover:bg-sky-soft'}`}>
+                {x.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <p className="mt-8 text-[15px] font-medium text-slate-500">{g.blurb}</p>
+        <div className={`mt-5 grid gap-5 sm:grid-cols-2 ${list.length > 2 ? 'lg:grid-cols-3' : ''}`}>
+          {list.map((s, i) => {
+            const Icon = ICONS[s.icon];
+            const href = s.page || `/book?service=${s.id}`;
+            return (
+              <SpotlightCard key={s.id} theme="light" spotlightColor="rgba(255, 115, 2, 0.18)" className="group flex flex-col rounded-3xl p-7">
+                <div className="flex items-start justify-between gap-3">
+                  <span className="grid size-14 place-items-center rounded-2xl bg-ink text-saffron shadow-md"><Icon className="size-7" /></span>
+                  {s.popular ? <span className="rounded-full bg-saffron px-3 py-1 text-xs font-extrabold text-ink">Most booked</span> : <span className="text-sm font-bold text-slate-300">0{i + 1}</span>}
+                </div>
+                <h3 className="mt-5 text-[21px] font-extrabold tracking-tight text-ink">{s.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-slate-600">{s.short}</p>
+                <ul className="mt-5 space-y-2 border-t border-slate-100 pt-5 text-[14.5px] text-slate-700">
+                  {s.points.map(p => <li key={p} className="flex gap-2.5"><BadgeCheck className="mt-0.5 size-4.5 flex-none text-saffron-2" />{p}</li>)}
+                </ul>
+                <div className="mt-auto flex items-center justify-between gap-3 pt-6">
+                  <Link to={href} className="inline-flex items-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-sm font-bold whitespace-nowrap text-white transition group-hover:bg-saffron group-hover:text-ink">
+                    {s.page ? 'View plans' : 'Book now'}<ArrowRight className="size-4" />
+                  </Link>
+                  <a href={waLink(`Hello ${SITE.name}, I want to know about: ${s.title}.`)} target="_blank" rel="noopener" className="text-sm font-semibold whitespace-nowrap text-slate-500 hover:text-ink">Ask on WhatsApp</a>
+                </div>
+              </SpotlightCard>
+            );
+          })}
+        </div>
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-ink p-6 text-white sm:p-8">
+          <div><h3 className="text-xl font-bold">Not sure what to book?</h3><p className="mt-1 text-slate-300">Tell us your plan on WhatsApp and we will suggest the right service.</p></div>
+          <a href={waLink(`Hello ${SITE.name}, please help me choose a service.`)} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-xl bg-saffron px-5 py-3 font-bold text-ink"><MessageCircle className="size-5" />Ask on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export default function Home() {
   return (
@@ -87,7 +145,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-y-6 px-4 py-8 md:grid-cols-4 md:px-6">
           {[
             [75, '', 'districts covered'],
-            [SERVICES.length, '', 'driver services'],
+            [SERVICES.length, '', 'services'],
             [CITIES.length, '+', 'major cities'],
             [24, '×7', 'online booking'],
           ].map(([n, suf, l]) => (
@@ -100,36 +158,7 @@ export default function Home() {
       </section>
 
       {/* ---------- services ---------- */}
-      <section id="services" className="bg-sky-soft py-20">
-        <div className="mx-auto max-w-7xl px-4 md:px-6">
-          <div className="mx-auto max-w-2xl text-center">
-            <span className="text-sm font-bold text-saffron-2">Our services</span>
-            <h2 className="mt-2 text-[clamp(28px,3.6vw,42px)] font-extrabold tracking-tight text-ink">A driver for every need</h2>
-            <p className="mt-3 text-[17px] text-slate-600">Daily duty, a few hours, a special occasion or a pickup at the station. Choose the service and book in a minute.</p>
-          </div>
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {SERVICES.map(s => {
-              const Icon = ICONS[s.icon];
-              return (
-                <SpotlightCard key={s.id} theme="light" spotlightColor="rgba(245, 158, 11, 0.22)" className="flex flex-col rounded-2xl p-6">
-                  <span className="grid size-12 place-items-center rounded-xl bg-ink text-saffron"><Icon className="size-6" /></span>
-                  <h3 className="mt-4 text-xl font-bold text-ink">{s.title}</h3>
-                  <p className="mt-2 text-[15px] text-slate-600">{s.short}</p>
-                  <ul className="mt-4 space-y-1.5 text-sm text-slate-600">
-                    {s.points.map(p => <li key={p} className="flex gap-2"><BadgeCheck className="mt-0.5 size-4 flex-none text-emerald-500" />{p}</li>)}
-                  </ul>
-                  <Link to={`/book?service=${s.id}`} className="mt-5 font-bold text-ink-3 hover:text-saffron-2">Book this service →</Link>
-                </SpotlightCard>
-              );
-            })}
-            <div className="flex flex-col justify-center rounded-2xl bg-ink p-6 text-white">
-              <h3 className="text-xl font-bold">Not sure what to book?</h3>
-              <p className="mt-2 text-slate-300">Tell us your plan on WhatsApp and we will suggest the right driver and plan.</p>
-              <a href={waLink('Hello VahanSaarthi, please help me choose a driver service.')} target="_blank" rel="noopener" className="mt-5 inline-flex w-fit items-center gap-2 rounded-xl bg-saffron px-5 py-3 font-bold text-ink"><MessageCircle className="size-5" />Ask on WhatsApp</a>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Services />
 
       {/* ---------- how it works ---------- */}
       <section id="how" className="bg-white py-20">

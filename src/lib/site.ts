@@ -14,55 +14,75 @@ export const waLink = (text: string) =>
 
 export const telLink = `tel:+91${SITE.phone}`;
 
+export const SERVICE_GROUPS = [
+  { id: 'driver', label: 'Driver on demand', blurb: 'A professional driver for your car, for a few hours, every day or a special trip.' },
+  { id: 'pickup', label: 'Pickup & drop', blurb: 'On-time pickups and drops at airports, railway stations and bus stands.' },
+  { id: 'care', label: 'Car care & learning', blurb: 'Keep your car spotless, or learn to drive in your own car.' },
+] as const;
+
 export const SERVICES = [
   {
-    id: 'full-time',
+    id: 'full-time', group: 'driver', popular: true,
     title: 'Full-time driver',
-    short: 'A dedicated driver for your car, every day, on a monthly plan.',
-    points: ['Fixed daily hours', 'Monthly salary plan', 'Replacement if unavailable'],
-    icon: 'calendar',
+    short: 'A dedicated, verified driver for your car every day, on a monthly arrangement.',
+    points: ['Fixed daily duty hours', 'Monthly plan', 'Replacement if your driver is on leave'],
+    icon: 'calendar', page: '',
   },
   {
-    id: 'part-time',
+    id: 'part-time', group: 'driver', popular: false,
     title: 'Part-time driver',
-    short: 'Book a driver by the hour or by the day, whenever you need one.',
-    points: ['Hourly or daily booking', 'Office, school or market runs', 'Same-day bookings'],
-    icon: 'clock',
+    short: 'Book a driver by the hour or for the day, whenever you need one.',
+    points: ['Hourly or daily booking', 'Office, school and market runs', 'Same-day bookings'],
+    icon: 'clock', page: '',
   },
   {
-    id: 'occasion',
+    id: 'occasion', group: 'driver', popular: false,
     title: 'Occasions & events',
-    short: 'Weddings, functions, family trips and events, with a well-dressed driver.',
-    points: ['Weddings and functions', 'Family and religious trips', 'Multi-day bookings'],
-    icon: 'sparkles',
+    short: 'Weddings, functions, family and religious trips, with a well-dressed driver.',
+    points: ['Weddings and functions', 'Family and pilgrimage trips', 'Single or multi-day'],
+    icon: 'sparkles', page: '',
   },
   {
-    id: 'airport',
-    title: 'Airport pickup & drop',
-    short: 'On-time pickup and drop for flights from every UP airport.',
-    points: ['Flight-time aware', 'Early-morning and late-night', 'Lucknow, Varanasi, Agra and more'],
-    icon: 'plane',
-  },
-  {
-    id: 'station',
-    title: 'Railway station pickup',
-    short: 'Pickup and drop at railway stations, timed to your train.',
-    points: ['Platform coordination', 'Luggage help', 'Day or night'],
-    icon: 'train',
-  },
-  {
-    id: 'bus',
-    title: 'Bus stand pickup',
-    short: 'Hassle-free pickup and drop at bus stands across the state.',
-    points: ['City and roadways bus stands', 'Waiting on delays', 'Safe late-night travel'],
-    icon: 'bus',
-  },
-  {
-    id: 'outstation',
+    id: 'outstation', group: 'driver', popular: false,
     title: 'Outstation & one-way trips',
     short: 'Long-distance trips within UP and beyond, one-way or round trip.',
     points: ['Experienced highway drivers', 'One-way or return', 'Night-driving drivers'],
-    icon: 'route',
+    icon: 'route', page: '',
+  },
+  {
+    id: 'airport', group: 'pickup', popular: false,
+    title: 'Airport pickup & drop',
+    short: 'On-time pickup and drop for flights at every airport in UP.',
+    points: ['Planned around your flight time', 'Early-morning and late-night', 'Lucknow, Varanasi, Agra and more'],
+    icon: 'plane', page: '',
+  },
+  {
+    id: 'station', group: 'pickup', popular: false,
+    title: 'Railway station pickup',
+    short: 'Pickup and drop at railway stations, timed to your train.',
+    points: ['Platform coordination', 'Help with luggage', 'Day or night'],
+    icon: 'train', page: '',
+  },
+  {
+    id: 'bus', group: 'pickup', popular: false,
+    title: 'Bus stand pickup',
+    short: 'Hassle-free pickup and drop at city and roadways bus stands.',
+    points: ['City and roadways bus stands', 'Waits if the bus is late', 'Safe late-night travel'],
+    icon: 'bus', page: '',
+  },
+  {
+    id: 'car-cleaning', group: 'care', popular: false,
+    title: 'Car cleaning at your doorstep',
+    short: 'A trained car cleaner at your home on a daily, weekly or monthly plan.',
+    points: ['Daily, weekly or monthly plans', 'Exterior wash and interior vacuum', 'At your parking spot'],
+    icon: 'droplets', page: '/car-cleaning',
+  },
+  {
+    id: 'driving-training', group: 'care', popular: false,
+    title: 'Learn driving in your car',
+    short: 'Learn to drive in your own car with a patient, experienced driver.',
+    points: ['Beginner to confident', 'Traffic, parking and highway practice', 'Flexible timings at your home'],
+    icon: 'graduation', page: '/learn-driving',
   },
 ] as const;
 

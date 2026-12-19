@@ -5,6 +5,8 @@ import Home from '@/pages/Home';
 import Book from '@/pages/Book';
 const DriverPortal = lazy(() => import('@/pages/Driver'));
 const Admin = lazy(() => import('@/pages/Admin'));
+const CarCleaning = lazy(() => import('@/pages/CarCleaning'));
+const LearnDriving = lazy(() => import('@/pages/LearnDriving'));
 
 /** Scroll to #section links, or to the top on page change. */
 function ScrollManager() {
@@ -34,6 +36,8 @@ export default function App() {
           <Route path="/book" element={<Book />} />
           <Route path="/driver" element={<DriverPortal />} />
           <Route path="/admin" element={<Admin />} />
+          <Route path="/car-cleaning" element={<CarCleaning />} />
+          <Route path="/learn-driving" element={<LearnDriving />} />
           <Route path="*" element={<Home />} />
         </Routes>
         </Suspense>

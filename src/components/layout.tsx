@@ -24,8 +24,9 @@ export function Logo({ light = false }: { light?: boolean }) {
 
 const LINKS = [
   { to: '/#services', label: 'Services' },
+  { to: '/car-cleaning', label: 'Car cleaning' },
+  { to: '/learn-driving', label: 'Learn driving' },
   { to: '/#how', label: 'How it works' },
-  { to: '/#cities', label: 'Cities' },
   { to: '/#faq', label: 'FAQ' },
 ];
 
@@ -81,6 +82,8 @@ export function Footer() {
             <li><Link className="hover:text-white" to="/book?service=occasion">Occasions &amp; events</Link></li>
             <li><Link className="hover:text-white" to="/book?service=airport">Airport pickup &amp; drop</Link></li>
             <li><Link className="hover:text-white" to="/book?service=station">Railway station / bus stand</Link></li>
+            <li><Link className="hover:text-white" to="/car-cleaning">Car cleaning plans</Link></li>
+            <li><Link className="hover:text-white" to="/learn-driving">Learn driving in your car</Link></li>
           </ul>
         </div>
         <div>
