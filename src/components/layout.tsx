@@ -3,22 +3,20 @@ import { Link, NavLink } from 'react-router';
 import { Menu, MessageCircle, Phone, X } from 'lucide-react';
 import { SITE, telLink, waLink } from '@/lib/site';
 
-/** Text logo until the real logo is ready. */
+const LOGO_MARK = `${import.meta.env.BASE_URL}logo-mark.png`;
+
+/** Logo: the car-with-glasses mark + wordmark. */
 export function Logo({ light = false }: { light?: boolean }) {
   return (
     <span className="flex items-center gap-2.5">
-      <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-saffron to-saffron-2 text-lg font-black text-ink shadow-md">
-        <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="8.5" />
-          <circle cx="12" cy="12" r="2" />
-          <path d="M12 3.5V10M5 15.5l5.2-2.6M19 15.5l-5.2-2.6" />
-        </svg>
+      <span className={`grid h-12 w-[68px] place-items-center overflow-hidden rounded-xl ${light ? 'bg-white px-1' : ''}`}>
+        <img src={LOGO_MARK} alt="" width={256} height={256} className="h-full w-full scale-[1.35] object-contain" />
       </span>
       <span className="leading-tight">
-        <b className={`block text-[19px] font-extrabold tracking-tight ${light ? 'text-white' : 'text-ink'}`}>
-          Vahan<span className="text-saffron-2">Saarthi</span>
+        <b className={`block text-[20px] font-extrabold tracking-tight ${light ? 'text-white' : 'text-black'}`}>
+          Vahan<span className="text-saffron">Saarthi</span>
         </b>
-        <small className={`block text-[11.5px] font-medium ${light ? 'text-slate-300' : 'text-slate-500'}`}>{SITE.tagline}</small>
+        <small className={`block text-[12px] font-semibold ${light ? 'text-slate-300' : 'text-slate-500'}`}>{SITE.tagline}</small>
       </span>
     </span>
   );

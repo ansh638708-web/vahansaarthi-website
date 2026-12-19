@@ -6,7 +6,7 @@ import { SITE, UP_DISTRICTS, VEHICLE_TYPES, waLink } from '@/lib/site';
 import { isImage, isPdf, MAX_PDF, mb, prepareDoc, preparePhoto } from '@/lib/files';
 
 const label = 'block text-[13px] font-semibold text-slate-700';
-const field = 'mt-1.5 block w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-[16px] text-ink outline-none transition focus:border-ink-3 focus:bg-white focus:ring-4 focus:ring-blue-100';
+const field = 'mt-1.5 block w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-[16px] text-ink outline-none transition focus:border-ink-3 focus:bg-white focus:ring-4 focus:ring-orange-100';
 const btn = 'rounded-xl bg-saffron px-6 py-3 font-extrabold text-ink shadow-sm transition hover:bg-saffron-2 disabled:opacity-60';
 const ID_TYPES = ['Aadhaar card', 'PAN card', 'Voter ID', 'Passport'];
 const LICENSE_TYPES = ['LMV (car)', 'LMV + transport / commercial', 'HMV (heavy vehicle)', 'Other'];

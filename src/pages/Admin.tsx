@@ -4,7 +4,7 @@ import { CalendarCheck, Car, FileText, IdCard, LogOut, MessageCircle, Phone, Ref
 import { db, DOC_BUCKET, type Booking, type Driver } from '@/lib/supabase';
 import { SERVICES, SITE } from '@/lib/site';
 
-const field = 'block w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-[15px] text-ink outline-none focus:border-ink-3 focus:ring-4 focus:ring-blue-100';
+const field = 'block w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-[15px] text-ink outline-none focus:border-ink-3 focus:ring-4 focus:ring-orange-100';
 const B_STATUS = { new: 'New', contacted: 'Contacted', confirmed: 'Confirmed', completed: 'Completed', cancelled: 'Cancelled' } as const;
 const B_COLOR: Record<string, string> = { new: 'bg-blue-50 text-blue-700', contacted: 'bg-amber-50 text-amber-700', confirmed: 'bg-violet-50 text-violet-700', completed: 'bg-emerald-50 text-emerald-700', cancelled: 'bg-slate-100 text-slate-600' };
 const D_STATUS = { pending: 'Pending review', approved: 'Approved', rejected: 'Rejected' } as const;

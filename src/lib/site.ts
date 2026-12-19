@@ -1,7 +1,7 @@
 // VahanSaarthi site settings: edit here to change contact details everywhere.
 export const SITE = {
   name: 'VahanSaarthi',
-  tagline: 'Trusted drivers across Uttar Pradesh',
+  tagline: 'Safar aapka, saath hamara',
   phone: '9120002511',
   phoneDisplay: '+91 91200 02511',
   whatsapp: '919120002511',

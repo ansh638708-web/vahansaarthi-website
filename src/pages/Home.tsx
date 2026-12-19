@@ -42,7 +42,7 @@ export default function Home() {
       {/* ---------- hero ---------- */}
       <section className="relative isolate overflow-hidden bg-ink">
         <div className="pointer-events-none absolute inset-0 -z-10 opacity-70">
-          <Aurora colorStops={['#1d3170', '#f59e0b', '#2563eb']} amplitude={1.1} blend={0.55} speed={0.6} />
+          <Aurora colorStops={['#3a2a1c', '#ff7302', '#ffb15c']} amplitude={1.1} blend={0.55} speed={0.6} />
         </div>
         <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-ink/30 via-ink/60 to-ink" />
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-10 px-4 pt-12 pb-16 md:px-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] lg:pt-16 lg:pb-24">

@@ -130,13 +130,13 @@
 }
 /* ---------- VahanSaarthi brand ---------- */
 @theme {
-  --color-ink: #0a1430;
-  --color-ink-2: #13224f;
-  --color-ink-3: #1d3170;
-  --color-saffron: #f59e0b;
-  --color-saffron-2: #ea7a0c;
-  --color-saffron-50: #fff7e6;
-  --color-sky-soft: #eef4ff;
+  --color-ink: #121419;
+  --color-ink-2: #1d2028;
+  --color-ink-3: #3a3f4b;
+  --color-saffron: #ff7302;
+  --color-saffron-2: #e05f00;
+  --color-saffron-50: #fff1e5;
+  --color-sky-soft: #f6f5f3;
 }
 html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 body { -webkit-font-smoothing: antialiased; overflow-x: clip; }
