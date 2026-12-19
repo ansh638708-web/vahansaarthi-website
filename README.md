@@ -14,6 +14,6 @@ Stack: React + TypeScript + Vite, Tailwind CSS, React Bits components (Aurora, S
 - Contact details: `src/lib/site.ts`
 - Supabase URL / publishable key: `src/lib/supabase.ts` (never commit the secret key)
 - Database setup: `supabase/schema.sql`
-- Deploy: pushing to `main` builds and publishes to GitHub Pages (`.github/workflows/deploy.yml`).
+- Deploy: run `npm run build`, then publish the `dist` folder to the `gh-pages` branch (GitHub Pages serves that branch).
 
 Local: `npm install`, then `npm run dev`.
