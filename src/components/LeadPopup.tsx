@@ -5,19 +5,14 @@ import { db } from '@/lib/supabase';
 import { SITE, UP_DISTRICTS, waLink } from '@/lib/site';
 import { LangToggle, useLang } from '@/lib/i18n';
 
-const DONE_KEY = 'vs_lead_done';     // set once the visitor has sent their details
-const CLOSED_KEY = 'vs_lead_closed'; // time the visitor last closed the popup
-const SHOW_AFTER_MS = 7000;
-const REST_DAYS = 3;                 // after closing, stay quiet for this many days
+const DONE_KEY = 'vs_lead_done'; // set once the visitor has sent their details
+const FIRST_SHOW_MS = 7000;      // first time, 7 seconds after the page opens
+const REPEAT_MS = 30000;         // after closing, comes back every 30 seconds until filled
 
 const field = 'block w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pr-3.5 pl-11 text-[16px] text-ink outline-none transition focus:border-ink-3 focus:bg-white focus:ring-4 focus:ring-orange-100';
 
 function shouldShow() {
-  try {
-    if (localStorage.getItem(DONE_KEY)) return false;
-    const closed = Number(localStorage.getItem(CLOSED_KEY) || 0);
-    return Date.now() - closed > REST_DAYS * 864e5;
-  } catch { return false; }
+  try { return !localStorage.getItem(DONE_KEY); } catch { return true; }
 }
 
 export default function LeadPopup() {
@@ -30,12 +25,14 @@ export default function LeadPopup() {
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [shownOnce, setShownOnce] = useState(false);
 
+  // Open after 7 s; once closed without filling, open again every 30 s.
   useEffect(() => {
-    if (quietPage || !shouldShow()) return;
-    const id = setTimeout(() => { if (shouldShow()) setOpen(true); }, SHOW_AFTER_MS);
+    if (open || sent || quietPage || !shouldShow()) return;
+    const id = setTimeout(() => { if (shouldShow()) { setOpen(true); setShownOnce(true); } }, shownOnce ? REPEAT_MS : FIRST_SHOW_MS);
     return () => clearTimeout(id);
-  }, [quietPage]);
+  }, [open, sent, quietPage, shownOnce]);
 
   useEffect(() => {
     if (!open) return;
@@ -46,7 +43,6 @@ export default function LeadPopup() {
 
   function close() {
     setOpen(false);
-    if (!sent) try { localStorage.setItem(CLOSED_KEY, String(Date.now())); } catch { /* ignore */ }
   }
 
   async function submit(e: FormEvent) {
