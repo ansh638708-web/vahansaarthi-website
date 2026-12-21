@@ -127,7 +127,7 @@ create policy "driver docs: own folder or admin" on storage.objects for all to a
 
 -- ---------- make the admin ----------
 insert into public.admins (user_id)
-  select id from auth.users where email = 'ADMIN_EMAIL_HERE'
+  select id from auth.users where email = 'vahansaarthi@gmail.com'
   on conflict do nothing;
 
 select 'VahanSaarthi setup done. Admins: ' || count(*) as result from public.admins;

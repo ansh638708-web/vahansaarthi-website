@@ -1,10 +1,10 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 
-// Fill these in after creating the VahanSaarthi Supabase project.
+// VahanSaarthi Supabase project (Mumbai).
 // The publishable key is meant to be public; data is protected by row level security
 // (see supabase/schema.sql). Never put the secret / service_role key here.
-const SUPABASE_URL = '';
-const SUPABASE_KEY = '';
+const SUPABASE_URL = 'https://tykhwleeswrkpafnfmdr.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_pO2HPX7hUw5O5Yy5I6rwMw_qacQlUZX';
 
 export const db: SupabaseClient | null =
   SUPABASE_URL && SUPABASE_KEY ? createClient(SUPABASE_URL, SUPABASE_KEY) : null;
