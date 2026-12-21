@@ -493,4 +493,5 @@ export const HI: Record<string, string> = {
   "Call me back": "मुझे कॉल करें",
   "Free service. We never share your number.": "मुफ़्त सेवा। हम आपका नंबर किसी से साझा नहीं करते।",
   "Privacy · Terms": "गोपनीयता · नियम",
+  "Login": "लॉगिन",
 };

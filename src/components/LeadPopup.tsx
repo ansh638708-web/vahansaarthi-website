@@ -21,7 +21,7 @@ function shouldShow() {
 }
 
 export default function LeadPopup() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const { pathname } = useLocation();
   const quietPage = pathname.startsWith('/admin') || pathname.startsWith('/driver');
   const [open, setOpen] = useState(false);
@@ -84,7 +84,7 @@ export default function LeadPopup() {
             <button type="button" onClick={close} aria-label={t('Close')} className="grid size-9 place-items-center rounded-full bg-white/10 transition hover:bg-white/20"><X className="size-5" /></button>
           </div>
           <h2 id="lead-title" className="relative mt-5 text-[26px] leading-tight font-extrabold tracking-tight">
-            {sent ? t('Thank you!') : <>{t('Need a driver?')} <span className="text-saffron">{t('We will call you.')}</span></>}
+            {sent ? t('Thank you!') : lang === 'hi' ? <><span className="text-saffron">VahanSaarthi</span> में आपका स्वागत है</> : <>Welcome to <span className="text-saffron">VahanSaarthi</span></>}
           </h2>
           {!sent && <p className="relative mt-2 text-[15px] text-slate-300">{t('Share your name, number and location. Our team will call you back with the right driver.')}</p>}
         </div>
@@ -116,7 +116,7 @@ export default function LeadPopup() {
             </label>
             {err && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm font-semibold text-red-700">{err}</p>}
             <button type="submit" disabled={busy} className="w-full rounded-xl bg-saffron py-3.5 text-[16px] font-extrabold text-ink shadow-md transition hover:bg-saffron-2 disabled:opacity-60">
-              {t(busy ? 'Sending…' : 'Call me back')}
+              {t(busy ? 'Sending…' : 'Login')}
             </button>
             <p className="text-center text-xs text-slate-500">{t('Free service. We never share your number.')}</p>
           </form>
