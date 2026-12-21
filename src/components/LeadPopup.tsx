@@ -82,7 +82,7 @@ export default function LeadPopup() {
           <h2 id="lead-title" className="relative mt-5 text-[26px] leading-tight font-extrabold tracking-tight">
             {sent ? t('Thank you!') : lang === 'hi' ? <><span className="text-saffron">VahanSaarthi</span> में आपका स्वागत है</> : <>Welcome to <span className="text-saffron">VahanSaarthi</span></>}
           </h2>
-          {!sent && <p className="relative mt-2 text-[15px] text-slate-300">{t('Share your name, number and location. Our team will call you back with the right driver.')}</p>}
+          {!sent && <p className="relative mt-2 text-[16px] font-semibold text-slate-300 italic">{t(SITE.tagline)}</p>}
         </div>
 
         {sent ? (
