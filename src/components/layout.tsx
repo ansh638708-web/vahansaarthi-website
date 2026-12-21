@@ -41,6 +41,7 @@ export function Navbar() {
           <span className="flex items-center gap-5">
             <a href={telLink} className="flex items-center gap-1.5 hover:text-white"><Phone className="size-3.5" />{SITE.phoneDisplay}</a>
             <a href={waLink('Hello VahanSaarthi, I want to book a driver.')} target="_blank" rel="noopener" className="flex items-center gap-1.5 hover:text-white"><MessageCircle className="size-3.5" />WhatsApp</a>
+            <SocialLinks size="sm" />
           </span>
         </div>
       </div>
@@ -66,6 +67,42 @@ export function Navbar() {
   );
 }
 
+function InstagramIcon({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function FacebookIcon({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M13.5 21.9v-7.4h2.5l.4-2.9h-2.9V9.8c0-.8.2-1.4 1.4-1.4h1.6V5.8c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.1H7.8v2.9h2.6v7.4A10 10 0 1 1 13.5 21.9z" />
+    </svg>
+  );
+}
+
+const SOCIALS = [
+  { href: SITE.instagram, label: 'Instagram', Icon: InstagramIcon, bg: 'hover:bg-[linear-gradient(45deg,#f9a825,#e1306c,#833ab4)]' },
+  { href: SITE.facebook, label: 'Facebook', Icon: FacebookIcon, bg: 'hover:bg-[#1877f2]' },
+];
+
+export function SocialLinks({ size = 'md' }: { size?: 'sm' | 'md' }) {
+  const box = size === 'sm' ? 'size-7' : 'size-10';
+  const icon = size === 'sm' ? 'size-3.5' : 'size-[18px]';
+  return (
+    <div className="flex items-center gap-2">
+      {SOCIALS.map(({ href, label, Icon, bg }) => (
+        <a key={label} href={href} target="_blank" rel="noopener" aria-label={`VahanSaarthi on ${label}`} title={label}
+          className={`grid ${box} place-items-center rounded-full bg-white/10 text-white transition hover:-translate-y-0.5 ${bg}`}>
+          <Icon className={icon} />
+        </a>
+      ))}
+    </div>
+  );
+}
+
 export function Footer() {
   return (
     <footer className="bg-ink text-slate-400">
@@ -73,6 +110,8 @@ export function Footer() {
         <div className="sm:col-span-2 lg:col-span-1">
           <Logo light />
           <p className="mt-4 max-w-xs text-sm leading-relaxed">Verified, experienced drivers for your car, for a few hours, a full day or every day, anywhere in {SITE.region}.</p>
+          <p className="mb-3 mt-6 text-sm font-semibold text-white">Follow us</p>
+          <SocialLinks />
         </div>
         <div>
           <h4 className="mb-3 font-semibold text-white">Services</h4>
@@ -100,6 +139,8 @@ export function Footer() {
           <ul className="space-y-2 text-sm">
             <li><a className="hover:text-white" href={telLink}>📞 {SITE.phoneDisplay}</a></li>
             <li><a className="hover:text-white" href={waLink('Hello VahanSaarthi, I want to book a driver.')} target="_blank" rel="noopener">💬 WhatsApp: {SITE.phoneDisplay}</a></li>
+            <li><a className="hover:text-white" href={SITE.instagram} target="_blank" rel="noopener">📸 Instagram</a></li>
+            <li><a className="hover:text-white" href={SITE.facebook} target="_blank" rel="noopener">👍 Facebook</a></li>
             <li>📍 Serving all of {SITE.region}</li>
           </ul>
         </div>

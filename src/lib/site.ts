@@ -7,6 +7,8 @@ export const SITE = {
   whatsapp: '919120002511',
   email: '', // add later
   region: 'Uttar Pradesh',
+  instagram: 'https://www.instagram.com/vahansaarth',
+  facebook: 'https://www.facebook.com/share/1H2aFXmT2Q/',
 };
 
 export const waLink = (text: string) =>
