@@ -9,7 +9,7 @@ const B_STATUS = { new: 'New', contacted: 'Contacted', confirmed: 'Confirmed', c
 const B_COLOR: Record<string, string> = { new: 'bg-blue-50 text-blue-700', contacted: 'bg-amber-50 text-amber-700', confirmed: 'bg-violet-50 text-violet-700', completed: 'bg-emerald-50 text-emerald-700', cancelled: 'bg-slate-100 text-slate-600' };
 const D_STATUS = { pending: 'Pending review', approved: 'Approved', rejected: 'Rejected' } as const;
 const D_COLOR: Record<string, string> = { pending: 'bg-amber-50 text-amber-700', approved: 'bg-emerald-50 text-emerald-700', rejected: 'bg-red-50 text-red-700' };
-const svcName = (id: string) => SERVICES.find(s => s.id === id)?.title ?? id;
+const svcName = (id: string) => id === 'enquiry' ? 'Website enquiry (call back)' : SERVICES.find(s => s.id === id)?.title ?? id;
 const fmt = (d: string) => new Date(d).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
 const wa = (phone: string, text: string) => `https://wa.me/91${phone}?text=${encodeURIComponent(text)}`;
 

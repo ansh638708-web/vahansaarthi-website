@@ -2,6 +2,7 @@ import { useMemo, useState, type FormEvent } from 'react';
 import { CheckCircle2, MessageCircle } from 'lucide-react';
 import { db } from '@/lib/supabase';
 import { SERVICES, SITE, UP_DISTRICTS, waLink, type ServiceId } from '@/lib/site';
+import { useLang } from '@/lib/i18n';
 
 const CAR_OPTIONS = [
   'My own car: manual',
@@ -35,6 +36,7 @@ const today = () => {
 };
 
 export default function BookingForm({ initialService, compact = false }: { initialService?: string; compact?: boolean }) {
+  const { t } = useLang();
   const startService = (SERVICES.find(s => s.id === initialService)?.id ?? 'part-time') as ServiceId;
   const [f, setF] = useState({
     name: '', phone: '', service: startService as string, city: '', pickup: '', drop: '',
@@ -68,11 +70,11 @@ export default function BookingForm({ initialService, compact = false }: { initi
   async function submit(e: FormEvent) {
     e.preventDefault();
     const phone = f.phone.replace(/\D/g, '');
-    if (f.name.trim().length < 2) return setErr('Please enter your name.');
-    if (!/^[6-9]\d{9}$/.test(phone)) return setErr('Please enter a valid 10-digit mobile number.');
-    if (!f.city) return setErr('Please choose your city or district.');
-    if (!f.pickup.trim()) return setErr('Please enter the pickup location.');
-    if (!f.date) return setErr('Please choose the date.');
+    if (f.name.trim().length < 2) return setErr(t('Please enter your name.'));
+    if (!/^[6-9]\d{9}$/.test(phone)) return setErr(t('Please enter a valid 10-digit mobile number.'));
+    if (!f.city) return setErr(t('Please choose your city or district.'));
+    if (!f.pickup.trim()) return setErr(t('Please enter the pickup location.'));
+    if (!f.date) return setErr(t('Please choose the date.'));
     setErr(''); setBusy(true);
     let saved = false;
     if (db) {
@@ -92,62 +94,62 @@ export default function BookingForm({ initialService, compact = false }: { initi
     return (
       <div className="rounded-3xl border border-slate-200 bg-white p-6 text-center shadow-xl shadow-ink/10 sm:p-8">
         <CheckCircle2 className="mx-auto size-14 text-emerald-500" />
-        <h3 className="mt-3 text-2xl font-extrabold text-ink">{done.saved ? 'Booking request received!' : 'Almost done!'}</h3>
+        <h3 className="mt-3 text-2xl font-extrabold text-ink">{t(done.saved ? 'Booking request received!' : 'Almost done!')}</h3>
         <p className="mx-auto mt-2 max-w-sm text-slate-600">
-          {done.saved
+          {t(done.saved
             ? 'Our team will call you shortly to confirm the driver and the price. You can also send the details on WhatsApp for a faster reply.'
-            : 'Please send your booking details to us on WhatsApp to confirm.'}
+            : 'Please send your booking details to us on WhatsApp to confirm.')}
         </p>
         <a href={done.wa} target="_blank" rel="noopener" className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#22c55e] px-6 py-3 font-bold text-white">
-          <MessageCircle className="size-5" />Send on WhatsApp
+          <MessageCircle className="size-5" />{t("Send on WhatsApp")}
         </a>
-        <button type="button" onClick={() => setDone(null)} className="mt-3 block w-full text-sm font-semibold text-slate-500 underline">Make another booking</button>
+        <button type="button" onClick={() => setDone(null)} className="mt-3 block w-full text-sm font-semibold text-slate-500 underline">{t("Make another booking")}</button>
       </div>
     );
   }
 
   return (
     <form onSubmit={submit} noValidate className="rounded-3xl border border-slate-200 bg-white p-5 shadow-xl shadow-ink/10 sm:p-7">
-      <span className="inline-block rounded-full bg-saffron-50 px-3 py-1 text-xs font-bold text-saffron-2">Free enquiry · No advance</span>
-      <h3 className="mt-2 text-2xl font-extrabold tracking-tight text-ink">{f.service === 'car-cleaning' ? 'Book car cleaning' : f.service === 'driving-training' ? 'Book driving lessons' : 'Book a driver'}</h3>
-      <p className="mt-1 text-sm text-slate-500">Share the details and we will call you to confirm.</p>
+      <span className="inline-block rounded-full bg-saffron-50 px-3 py-1 text-xs font-bold text-saffron-2">{t("Free enquiry · No advance")}</span>
+      <h3 className="mt-2 text-2xl font-extrabold tracking-tight text-ink">{t(f.service === 'car-cleaning' ? 'Book car cleaning' : f.service === 'driving-training' ? 'Book driving lessons' : 'Book a driver')}</h3>
+      <p className="mt-1 text-sm text-slate-500">{t("Share the details and we will call you to confirm.")}</p>
 
       <div className={`mt-5 grid gap-3.5 ${compact ? '' : 'sm:grid-cols-2'}`}>
-        <label className={`${label} sm:col-span-2`}>Service
+        <label className={`${label} sm:col-span-2`}>{t("Service")}
           <select className={field} value={f.service} onChange={e => { const v = e.target.value; setF(p => ({ ...p, service: v, duration: '', car: (CAR_BY_SERVICE[v] ?? { options: CAR_OPTIONS }).options[0] })); }}>
-            {SERVICES.map(s => <option key={s.id} value={s.id}>{s.title}</option>)}
+            {SERVICES.map(s => <option key={s.id} value={s.id}>{t(s.title)}</option>)}
           </select>
         </label>
-        <label className={label}>Your name<input className={field} autoComplete="name" value={f.name} onChange={e => set('name')(e.target.value)} placeholder="Full name" /></label>
-        <label className={label}>Mobile number<input className={field} type="tel" inputMode="numeric" maxLength={10} autoComplete="tel-national" value={f.phone} onChange={e => set('phone')(e.target.value)} placeholder="10-digit mobile" /></label>
-        <label className={`${label} sm:col-span-2`}>City / district
-          <input className={field} list="up-districts" value={f.city} onChange={e => set('city')(e.target.value)} placeholder="Type or choose, e.g. Lucknow" />
+        <label className={label}>{t("Your name")}<input className={field} autoComplete="name" value={f.name} onChange={e => set('name')(e.target.value)} placeholder={t("Full name")} /></label>
+        <label className={label}>{t("Mobile number")}<input className={field} type="tel" inputMode="numeric" maxLength={10} autoComplete="tel-national" value={f.phone} onChange={e => set('phone')(e.target.value)} placeholder={t("10-digit mobile")} /></label>
+        <label className={`${label} sm:col-span-2`}>{t("City / district")}
+          <input className={field} list="up-districts" value={f.city} onChange={e => set('city')(e.target.value)} placeholder={t("Type or choose, e.g. Lucknow")} />
           <datalist id="up-districts">{UP_DISTRICTS.map(d => <option key={d} value={d} />)}</datalist>
         </label>
-        <label className={`${label} sm:col-span-2`}>{pickupLabel}<input className={field} value={f.pickup} onChange={e => set('pickup')(e.target.value)} placeholder={isPickup ? 'e.g. Charbagh Railway Station' : 'House, area and landmark'} /></label>
-        {!atHome && <label className={`${label} sm:col-span-2`}>Drop location <span className="font-normal text-slate-400">(optional)</span><input className={field} value={f.drop} onChange={e => set('drop')(e.target.value)} placeholder="Where should the driver drop you?" /></label>}
-        <label className={label}>{atHome ? 'Start date' : 'Date'}<input className={field} type="date" min={today()} value={f.date} onChange={e => set('date')(e.target.value)} /></label>
-        <label className={label}>{atHome ? 'Preferred time' : 'Time'}<input className={field} type="time" value={f.time} onChange={e => set('time')(e.target.value)} /></label>
+        <label className={`${label} sm:col-span-2`}>{t(pickupLabel)}<input className={field} value={f.pickup} onChange={e => set('pickup')(e.target.value)} placeholder={t(isPickup ? 'e.g. Charbagh Railway Station' : 'House, area and landmark')} /></label>
+        {!atHome && <label className={`${label} sm:col-span-2`}>{t("Drop location")} <span className="font-normal text-slate-400">{t("(optional)")}</span><input className={field} value={f.drop} onChange={e => set('drop')(e.target.value)} placeholder={t("Where should the driver drop you?")} /></label>}
+        <label className={label}>{t(atHome ? 'Start date' : 'Date')}<input className={field} type="date" min={today()} value={f.date} onChange={e => set('date')(e.target.value)} /></label>
+        <label className={label}>{t(atHome ? 'Preferred time' : 'Time')}<input className={field} type="time" value={f.time} onChange={e => set('time')(e.target.value)} /></label>
         {dur && (
-          <label className={`${label} sm:col-span-2`}>{dur.label}
+          <label className={`${label} sm:col-span-2`}>{t(dur.label)}
             <select className={field} value={f.duration} onChange={e => set('duration')(e.target.value)}>
-              <option value="">Choose</option>
-              {dur.options.map(o => <option key={o}>{o}</option>)}
+              <option value="">{t("Choose")}</option>
+              {dur.options.map(o => <option key={o} value={o}>{t(o)}</option>)}
             </select>
           </label>
         )}
-        <label className={`${label} sm:col-span-2`}>{carSel.label}
+        <label className={`${label} sm:col-span-2`}>{t(carSel.label)}
           <select className={field} value={f.car} onChange={e => set('car')(e.target.value)}>
-            {carSel.options.map(o => <option key={o}>{o}</option>)}
+            {carSel.options.map(o => <option key={o} value={o}>{t(o)}</option>)}
           </select>
         </label>
-        {!compact && <label className={`${label} sm:col-span-2`}>Anything else? <span className="font-normal text-slate-400">(optional)</span><textarea className={`${field} min-h-24`} maxLength={500} value={f.notes} onChange={e => set('notes')(e.target.value)} placeholder="Flight / train number, number of passengers, language preference…" /></label>}
+        {!compact && <label className={`${label} sm:col-span-2`}>{t("Anything else?")} <span className="font-normal text-slate-400">{t("(optional)")}</span><textarea className={`${field} min-h-24`} maxLength={500} value={f.notes} onChange={e => set('notes')(e.target.value)} placeholder={t("Flight / train number, number of passengers, language preference…")} /></label>}
       </div>
       {err && <p role="alert" className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm font-semibold text-red-700">{err}</p>}
       <button type="submit" disabled={busy} className="mt-5 w-full rounded-xl bg-saffron py-3.5 text-[16px] font-extrabold text-ink shadow-md transition hover:bg-saffron-2 disabled:opacity-60">
-        {busy ? 'Sending…' : atHome ? 'Get a quote' : 'Get my driver'}
+        {t(busy ? 'Sending…' : atHome ? 'Get a quote' : 'Get my driver')}
       </button>
-      <p className="mt-3 text-center text-xs text-slate-500">Price is confirmed on call before we start. No advance payment needed to enquire.</p>
+      <p className="mt-3 text-center text-xs text-slate-500">{t("Price is confirmed on call before we start. No advance payment needed to enquire.")}</p>
     </form>
   );
 }

@@ -2,11 +2,13 @@ import { useState } from 'react';
 import { Link, NavLink } from 'react-router';
 import { Menu, MessageCircle, Phone, X } from 'lucide-react';
 import { SITE, telLink, waLink } from '@/lib/site';
+import { LangToggle, useLang } from '@/lib/i18n';
 
 const LOGO_MARK = `${import.meta.env.BASE_URL}logo-mark.png`;
 
 /** Logo: the car-with-glasses mark + wordmark. */
 export function Logo({ light = false }: { light?: boolean }) {
+  const { t } = useLang();
   return (
     <span className="flex items-center gap-2.5">
       <span className={`grid h-12 w-[68px] place-items-center overflow-hidden rounded-xl ${light ? 'bg-white px-1' : ''}`}>
@@ -16,7 +18,7 @@ export function Logo({ light = false }: { light?: boolean }) {
         <b className={`block text-[20px] font-extrabold tracking-tight ${light ? 'text-white' : 'text-black'}`}>
           Vahan<span className="text-saffron">Saarthi</span>
         </b>
-        <small className={`block text-[12px] font-semibold ${light ? 'text-slate-300' : 'text-slate-500'}`}>{SITE.tagline}</small>
+        <small className={`block text-[12px] font-semibold ${light ? 'text-slate-300' : 'text-slate-500'}`}>{t(SITE.tagline)}</small>
       </span>
     </span>
   );
@@ -32,15 +34,16 @@ const LINKS = [
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const { t } = useLang();
   const linkCls = 'rounded-lg px-3 py-2 text-[15px] font-medium text-slate-700 hover:bg-sky-soft hover:text-ink';
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur">
       <div className="hidden bg-ink text-[13px] text-slate-300 sm:block">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-1.5 md:px-6">
-          <span>Driver booking in all 75 districts of {SITE.region}</span>
+          <span>{t("Driver booking in all 75 districts of Uttar Pradesh")}</span>
           <span className="flex items-center gap-5">
             <a href={telLink} className="flex items-center gap-1.5 hover:text-white"><Phone className="size-3.5" />{SITE.phoneDisplay}</a>
-            <a href={waLink('Hello VahanSaarthi, I want to book a driver.')} target="_blank" rel="noopener" className="flex items-center gap-1.5 hover:text-white"><MessageCircle className="size-3.5" />WhatsApp</a>
+            <a href={waLink('Hello VahanSaarthi, I want to book a driver.')} target="_blank" rel="noopener" className="flex items-center gap-1.5 hover:text-white"><MessageCircle className="size-3.5" />{t("WhatsApp")}</a>
             <SocialLinks size="sm" />
           </span>
         </div>
@@ -48,19 +51,20 @@ export function Navbar() {
       <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 md:px-6">
         <Link to="/" className="mr-auto" aria-label={`${SITE.name} home`} onClick={() => setOpen(false)}><Logo /></Link>
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
-          {LINKS.map(l => <Link key={l.to} to={l.to} className={linkCls}>{l.label}</Link>)}
-          <NavLink to="/driver" className={({ isActive }) => `${linkCls} ${isActive ? 'bg-sky-soft text-ink' : ''}`}>Driver login</NavLink>
+          {LINKS.map(l => <Link key={l.to} to={l.to} className={linkCls}>{t(l.label)}</Link>)}
+          <NavLink to="/driver" className={({ isActive }) => `${linkCls} ${isActive ? 'bg-sky-soft text-ink' : ''}`}>{t("Driver login")}</NavLink>
         </nav>
-        <Link to="/book" className="hidden rounded-xl bg-saffron px-5 py-2.5 text-[15px] font-bold text-ink shadow-sm transition hover:bg-saffron-2 sm:inline-flex">Book a driver</Link>
+        <LangToggle />
+        <Link to="/book" className="hidden rounded-xl bg-saffron px-5 py-2.5 text-[15px] font-bold text-ink shadow-sm transition hover:bg-saffron-2 sm:inline-flex">{t("Book a driver")}</Link>
         <button type="button" className="grid size-11 place-items-center rounded-xl border border-slate-200 lg:hidden" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(o => !o)}>
           {open ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
       </div>
       {open && (
         <nav className="border-t border-slate-200 bg-white px-4 pb-4 lg:hidden" aria-label="Mobile">
-          {LINKS.map(l => <Link key={l.to} to={l.to} onClick={() => setOpen(false)} className="block border-b border-slate-100 py-3 font-medium text-slate-700">{l.label}</Link>)}
-          <Link to="/driver" onClick={() => setOpen(false)} className="block border-b border-slate-100 py-3 font-medium text-slate-700">Driver login / register</Link>
-          <Link to="/book" onClick={() => setOpen(false)} className="mt-3 block rounded-xl bg-saffron py-3 text-center font-bold text-ink">Book a driver</Link>
+          {LINKS.map(l => <Link key={l.to} to={l.to} onClick={() => setOpen(false)} className="block border-b border-slate-100 py-3 font-medium text-slate-700">{t(l.label)}</Link>)}
+          <Link to="/driver" onClick={() => setOpen(false)} className="block border-b border-slate-100 py-3 font-medium text-slate-700">{t("Driver login / register")}</Link>
+          <Link to="/book" onClick={() => setOpen(false)} className="mt-3 block rounded-xl bg-saffron py-3 text-center font-bold text-ink">{t("Book a driver")}</Link>
         </nav>
       )}
     </header>
@@ -104,51 +108,52 @@ export function SocialLinks({ size = 'md' }: { size?: 'sm' | 'md' }) {
 }
 
 export function Footer() {
+  const { t } = useLang();
   return (
     <footer className="bg-ink text-slate-400">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 md:px-6 lg:grid-cols-4">
         <div className="sm:col-span-2 lg:col-span-1">
           <Logo light />
-          <p className="mt-4 max-w-xs text-sm leading-relaxed">Verified, experienced drivers for your car, for a few hours, a full day or every day, anywhere in {SITE.region}.</p>
-          <p className="mb-3 mt-6 text-sm font-semibold text-white">Follow us</p>
+          <p className="mt-4 max-w-xs text-sm leading-relaxed">{t("Verified, experienced drivers for your car, for a few hours, a full day or every day, anywhere in Uttar Pradesh.")}</p>
+          <p className="mb-3 mt-6 text-sm font-semibold text-white">{t("Follow us")}</p>
           <SocialLinks />
         </div>
         <div>
-          <h4 className="mb-3 font-semibold text-white">Services</h4>
+          <h4 className="mb-3 font-semibold text-white">{t("Services")}</h4>
           <ul className="space-y-2 text-sm">
-            <li><Link className="hover:text-white" to="/book?service=full-time">Full-time driver</Link></li>
-            <li><Link className="hover:text-white" to="/book?service=part-time">Part-time driver</Link></li>
-            <li><Link className="hover:text-white" to="/book?service=occasion">Occasions &amp; events</Link></li>
-            <li><Link className="hover:text-white" to="/book?service=airport">Airport pickup &amp; drop</Link></li>
-            <li><Link className="hover:text-white" to="/book?service=station">Railway station / bus stand</Link></li>
-            <li><Link className="hover:text-white" to="/car-cleaning">Car cleaning plans</Link></li>
-            <li><Link className="hover:text-white" to="/learn-driving">Learn driving in your car</Link></li>
+            <li><Link className="hover:text-white" to="/book?service=full-time">{t("Full-time driver")}</Link></li>
+            <li><Link className="hover:text-white" to="/book?service=part-time">{t("Part-time driver")}</Link></li>
+            <li><Link className="hover:text-white" to="/book?service=occasion">{t("Occasions & events")}</Link></li>
+            <li><Link className="hover:text-white" to="/book?service=airport">{t("Airport pickup & drop")}</Link></li>
+            <li><Link className="hover:text-white" to="/book?service=station">{t("Railway station / bus stand")}</Link></li>
+            <li><Link className="hover:text-white" to="/car-cleaning">{t("Car cleaning plans")}</Link></li>
+            <li><Link className="hover:text-white" to="/learn-driving">{t("Learn driving in your car")}</Link></li>
           </ul>
         </div>
         <div>
-          <h4 className="mb-3 font-semibold text-white">Company</h4>
+          <h4 className="mb-3 font-semibold text-white">{t("Company")}</h4>
           <ul className="space-y-2 text-sm">
-            <li><Link className="hover:text-white" to="/#how">How it works</Link></li>
-            <li><Link className="hover:text-white" to="/#faq">FAQ</Link></li>
-            <li><Link className="hover:text-white" to="/driver">Join as a driver</Link></li>
-            <li><Link className="hover:text-white" to="/book">Book a driver</Link></li>
+            <li><Link className="hover:text-white" to="/#how">{t("How it works")}</Link></li>
+            <li><Link className="hover:text-white" to="/#faq">{t("FAQ")}</Link></li>
+            <li><Link className="hover:text-white" to="/driver">{t("Join as a driver")}</Link></li>
+            <li><Link className="hover:text-white" to="/book">{t("Book a driver")}</Link></li>
           </ul>
         </div>
         <div>
-          <h4 className="mb-3 font-semibold text-white">Contact</h4>
+          <h4 className="mb-3 font-semibold text-white">{t("Contact")}</h4>
           <ul className="space-y-2 text-sm">
             <li><a className="hover:text-white" href={telLink}>📞 {SITE.phoneDisplay}</a></li>
-            <li><a className="hover:text-white" href={waLink('Hello VahanSaarthi, I want to book a driver.')} target="_blank" rel="noopener">💬 WhatsApp: {SITE.phoneDisplay}</a></li>
-            <li><a className="hover:text-white" href={SITE.instagram} target="_blank" rel="noopener">📸 Instagram</a></li>
-            <li><a className="hover:text-white" href={SITE.facebook} target="_blank" rel="noopener">👍 Facebook</a></li>
-            <li>📍 Serving all of {SITE.region}</li>
+            <li><a className="hover:text-white" href={waLink('Hello VahanSaarthi, I want to book a driver.')} target="_blank" rel="noopener">💬 {t("WhatsApp")}: {SITE.phoneDisplay}</a></li>
+            <li><a className="hover:text-white" href={SITE.instagram} target="_blank" rel="noopener">📸 {t("Instagram")}</a></li>
+            <li><a className="hover:text-white" href={SITE.facebook} target="_blank" rel="noopener">👍 {t("Facebook")}</a></li>
+            <li>📍 {t("Serving all of Uttar Pradesh")}</li>
           </ul>
         </div>
       </div>
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-2 px-4 py-5 text-[13px] md:px-6">
-          <span>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</span>
-          <span>Privacy · Terms</span>
+          <span>© {new Date().getFullYear()} {SITE.name}. {t("All rights reserved.")}</span>
+          <span>{t("Privacy · Terms")}</span>
         </div>
       </div>
     </footer>

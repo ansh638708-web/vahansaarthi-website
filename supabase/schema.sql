@@ -31,7 +31,7 @@ create table if not exists public.bookings (
   updated_at    timestamptz not null default now(),
   name          text check (char_length(name) <= 100),
   phone         text not null check (phone ~ '^[6-9][0-9]{9}$'),
-  service       text not null check (service in ('full-time','part-time','occasion','airport','station','bus','outstation','car-cleaning','driving-training')),
+  service       text not null check (service in ('full-time','part-time','occasion','airport','station','bus','outstation','car-cleaning','driving-training','enquiry')),
   city          text check (char_length(city) <= 80),
   pickup        text check (char_length(pickup) <= 200),
   drop_location text check (char_length(drop_location) <= 200),
@@ -131,3 +131,8 @@ insert into public.admins (user_id)
   on conflict do nothing;
 
 select 'VahanSaarthi setup done. Admins: ' || count(*) as result from public.admins;
+
+-- ---------- 002: allow quick call-back enquiries from the welcome popup ----------
+alter table public.bookings drop constraint if exists bookings_service_check;
+alter table public.bookings add constraint bookings_service_check
+  check (service in ('full-time','part-time','occasion','airport','station','bus','outstation','car-cleaning','driving-training','enquiry'));

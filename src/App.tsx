@@ -3,6 +3,7 @@ import { Route, Routes, useLocation } from 'react-router';
 import { FloatingButtons, Footer, Navbar } from '@/components/layout';
 import Home from '@/pages/Home';
 import Book from '@/pages/Book';
+import LeadPopup from '@/components/LeadPopup';
 const DriverPortal = lazy(() => import('@/pages/Driver'));
 const Admin = lazy(() => import('@/pages/Admin'));
 const CarCleaning = lazy(() => import('@/pages/CarCleaning'));
@@ -44,6 +45,7 @@ export default function App() {
       </main>
       {!isAdmin && <Footer />}
       {!isAdmin && <FloatingButtons />}
+      {!isAdmin && <LeadPopup />}
     </div>
   );
 }
