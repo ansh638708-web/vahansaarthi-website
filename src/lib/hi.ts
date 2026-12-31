@@ -388,6 +388,8 @@ export const HI: Record<string, string> = {
   "Please enter a valid email address.": "कृपया सही ईमेल पता लिखें।",
   "Password must be at least 6 characters.": "पासवर्ड कम से कम 6 अक्षरों का होना चाहिए।",
   "This email is already registered. Please log in.": "यह ईमेल पहले से रजिस्टर है। कृपया लॉग इन करें।",
+  "This mobile number is already registered. Please log in.": "यह मोबाइल नंबर पहले से रजिस्टर है। कृपया लॉग इन करें।",
+  "Wrong mobile number or password.": "मोबाइल नंबर या पासवर्ड ग़लत है।",
   "Wrong email or password.": "ईमेल या पासवर्ड ग़लत है।",
   "Account created. Please confirm your email, then log in.": "अकाउंट बन गया। कृपया अपना ईमेल कन्फ़र्म करें, फिर लॉग इन करें।",
   "For drivers": "ड्राइवरों के लिए",

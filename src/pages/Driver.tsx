@@ -19,24 +19,30 @@ function Msg({ text, ok }: { text: string; ok?: boolean }) {
 }
 
 /* ---------------- sign up / log in ---------------- */
+// Drivers log in with mobile number + password. Behind the scenes the number
+// becomes a login id like 9876543210@driver.vahansaarthi.in (no mail is sent).
+const PHONE_DOMAIN = '@driver.vahansaarthi.in';
+const loginId = (v: string) => v.includes('@') ? v.trim() : v.replace(/\D/g, '').slice(-10) + PHONE_DOMAIN;
+const phoneFromUser = (u: User) => u.email?.endsWith(PHONE_DOMAIN) ? u.email.slice(0, -PHONE_DOMAIN.length) : '';
 function Auth() {
   const { t } = useLang();
   const [mode, setMode] = useState<'up' | 'in'>('up');
-  const [email, setEmail] = useState(''), [pass, setPass] = useState('');
+  const [phone, setPhone] = useState(''), [pass, setPass] = useState('');
   const [msg, setMsg] = useState({ text: '', ok: false }), [busy, setBusy] = useState(false);
   async function submit(e: FormEvent) {
     e.preventDefault();
     if (!db) return;
-    if (!/^\S+@\S+\.\S+$/.test(email.trim())) return setMsg({ text: t('Please enter a valid email address.'), ok: false });
+    const isOldEmail = mode === 'in' && phone.includes('@');
+    if (!isOldEmail && !/^[6-9]\d{9}$/.test(phone.replace(/\D/g, '').slice(-10))) return setMsg({ text: t('Please enter a valid 10-digit mobile number.'), ok: false });
     if (pass.length < 6) return setMsg({ text: t('Password must be at least 6 characters.'), ok: false });
     setBusy(true); setMsg({ text: '', ok: false });
     const res = mode === 'up'
-      ? await db.auth.signUp({ email: email.trim(), password: pass })
-      : await db.auth.signInWithPassword({ email: email.trim(), password: pass });
+      ? await db.auth.signUp({ email: loginId(phone), password: pass })
+      : await db.auth.signInWithPassword({ email: loginId(phone), password: pass });
     setBusy(false);
     if (res.error) {
       const m = res.error.message;
-      return setMsg({ text: /registered/i.test(m) ? t('This email is already registered. Please log in.') : /invalid login/i.test(m) ? t('Wrong email or password.') : m, ok: false });
+      return setMsg({ text: /registered/i.test(m) ? t('This mobile number is already registered. Please log in.') : /invalid login/i.test(m) ? t('Wrong mobile number or password.') : m, ok: false });
     }
     if (mode === 'up' && !res.data.session) { setMode('in'); setMsg({ text: t('Account created. Please confirm your email, then log in.'), ok: true }); }
   }
@@ -63,7 +69,7 @@ function Auth() {
           ))}
         </div>
         <div className="mt-5 space-y-4">
-          <label className={label}>{t("Email")}<input className={field} type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@example.com" /></label>
+          <label className={label}>{t("Mobile number")}<input className={field} type="tel" inputMode="tel" autoComplete="tel-national" value={phone} onChange={e => setPhone(e.target.value)} placeholder={t("e.g. 9876543210")} /></label>
           <label className={label}>{t("Password")}<input className={field} type="password" autoComplete={mode === 'up' ? 'new-password' : 'current-password'} value={pass} onChange={e => setPass(e.target.value)} placeholder={t("At least 6 characters")} /></label>
           <Msg {...msg} />
           <button type="submit" disabled={busy} className={`${btn} w-full`}>{t(busy ? 'Please wait…' : mode === 'up' ? 'Create driver account' : 'Log in')}</button>
@@ -99,7 +105,7 @@ function Profile({ user }: { user: User }) {
   const { t } = useLang();
   const [cur, setCur] = useState<Driver | null>(null);
   const [loaded, setLoaded] = useState(false);
-  const [f, setF] = useState({ full_name: '', phone: '', city: '', area: '', experience: '', license_type: LICENSE_TYPES[0], availability: AVAILABILITY[2], languages: '', about: '', id_type: '' });
+  const [f, setF] = useState({ full_name: '', phone: phoneFromUser(user), city: '', area: '', experience: '', license_type: LICENSE_TYPES[0], availability: AVAILABILITY[2], languages: '', about: '', id_type: '' });
   const [vehicles, setVehicles] = useState<string[]>([]);
   const [files, setFiles] = useState<{ photo: File | null; id: File | null; license: File | null }>({ photo: null, id: null, license: null });
   const [photoUrl, setPhotoUrl] = useState('');
@@ -115,7 +121,7 @@ function Profile({ user }: { user: User }) {
     const d = data as Driver | null;
     setCur(d); setLoaded(true);
     if (!d) return;
-    setF({ full_name: d.full_name ?? '', phone: d.phone ?? '', city: d.city ?? '', area: d.area ?? '', experience: d.experience?.toString() ?? '', license_type: d.license_type ?? LICENSE_TYPES[0], availability: d.availability ?? AVAILABILITY[2], languages: d.languages ?? '', about: d.about ?? '', id_type: d.id_type ?? '' });
+    setF({ full_name: d.full_name ?? '', phone: d.phone ?? phoneFromUser(user), city: d.city ?? '', area: d.area ?? '', experience: d.experience?.toString() ?? '', license_type: d.license_type ?? LICENSE_TYPES[0], availability: d.availability ?? AVAILABILITY[2], languages: d.languages ?? '', about: d.about ?? '', id_type: d.id_type ?? '' });
     setVehicles(d.vehicles ?? []); setConsent(!!d.consent_at);
     if (d.photo_path) {
       const { data: s } = await db.storage.from(DOC_BUCKET).createSignedUrl(d.photo_path, 3600);
@@ -160,7 +166,7 @@ function Profile({ user }: { user: User }) {
       setBusy(t('Saving…'));
       const exp = f.experience === '' ? null : Math.max(0, Math.min(60, parseInt(f.experience, 10) || 0));
       const { error } = await db.from('drivers').upsert({
-        id: uid, full_name: f.full_name.trim(), phone, email: user.email, city: f.city, area: f.area.trim() || null,
+        id: uid, full_name: f.full_name.trim(), phone, email: phoneFromUser(user) ? null : user.email, city: f.city, area: f.area.trim() || null,
         experience: exp, vehicles, license_type: f.license_type, availability: f.availability, languages: f.languages.trim() || null,
         about: f.about.trim() || null, photo_path, id_type: f.id_type, id_doc_path, license_doc_path,
         consent_at: cur?.consent_at ?? new Date().toISOString(),
@@ -190,7 +196,7 @@ function Profile({ user }: { user: User }) {
   return (
     <div>
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <div><h1 className="text-[clamp(26px,3.4vw,38px)] font-extrabold tracking-tight text-ink">{t("Your driver profile")}</h1><p className="text-slate-500">{t("Signed in as")} {user.email}</p></div>
+        <div><h1 className="text-[clamp(26px,3.4vw,38px)] font-extrabold tracking-tight text-ink">{t("Your driver profile")}</h1><p className="text-slate-500">{t("Signed in as")} {phoneFromUser(user) ? '+91 ' + phoneFromUser(user) : user.email}</p></div>
         <button type="button" onClick={() => db?.auth.signOut()} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 font-semibold text-slate-700"><LogOut className="size-4" />{t("Log out")}</button>
       </div>
       <div className={`mt-6 flex gap-3 rounded-2xl border p-4 ${banner[0]}`}><span className="text-2xl">{banner[1]}</span><div><b className="text-ink">{banner[2]}</b><p className="text-[15px] text-slate-700">{banner[3]}</p></div></div>
