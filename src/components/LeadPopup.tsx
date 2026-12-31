@@ -9,6 +9,8 @@ const DONE_KEY = 'vs_lead_done'; // set once the visitor has sent their details
 const FIRST_SHOW_MS = 7000;      // first time, 7 seconds after the page opens
 const REPEAT_MS = 30000;         // after closing, comes back every 30 seconds until filled
 
+const LOGO_MARK = `${import.meta.env.BASE_URL}logo-mark.png`;
+const label = 'mb-1.5 block text-[14px] font-bold text-ink';
 const field = 'block w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pr-3.5 pl-11 text-[16px] text-ink outline-none transition focus:border-ink-3 focus:bg-white focus:ring-4 focus:ring-orange-100';
 
 function shouldShow() {
@@ -79,10 +81,13 @@ export default function LeadPopup() {
             <LangToggle dark />
             <button type="button" onClick={close} aria-label={t('Close')} className="grid size-9 place-items-center rounded-full bg-white/10 transition hover:bg-white/20"><X className="size-5" /></button>
           </div>
-          <h2 id="lead-title" className="relative mt-5 text-[26px] leading-tight font-extrabold tracking-tight">
+          <div className="relative mx-auto mt-3 size-24 overflow-hidden rounded-full bg-white shadow-lg ring-4 ring-saffron/60">
+            <img src={LOGO_MARK} alt="VahanSaarthi" className="size-full scale-110 object-cover" />
+          </div>
+          <h2 id="lead-title" className="relative mt-4 text-center text-[26px] leading-tight font-extrabold tracking-tight">
             {sent ? t('Thank you!') : lang === 'hi' ? <><span className="text-saffron">VahanSaarthi</span> में आपका स्वागत है</> : <>Welcome to <span className="text-saffron">VahanSaarthi</span></>}
           </h2>
-          {!sent && <p className="relative mt-2 text-[16px] font-semibold text-slate-300 italic">{t(SITE.tagline)}</p>}
+          {!sent && <p className="relative mt-2 text-center text-[16px] font-semibold text-slate-300 italic">{t(SITE.tagline)}</p>}
         </div>
 
         {sent ? (
@@ -94,22 +99,28 @@ export default function LeadPopup() {
           </div>
         ) : (
           <form onSubmit={submit} noValidate className="space-y-3.5 px-6 py-6">
-            <label className="relative block">
-              <span className="sr-only">{t('Your name')}</span>
-              <User className="pointer-events-none absolute top-1/2 left-3.5 size-5 -translate-y-1/2 text-slate-400" />
-              <input className={field} autoComplete="name" value={f.name} onChange={e => setF(p => ({ ...p, name: e.target.value }))} placeholder={t('Your name')} />
-            </label>
-            <label className="relative block">
-              <span className="sr-only">{t('Mobile number')}</span>
-              <Phone className="pointer-events-none absolute top-1/2 left-3.5 size-5 -translate-y-1/2 text-slate-400" />
-              <input className={field} type="tel" inputMode="numeric" maxLength={10} autoComplete="tel-national" value={f.phone} onChange={e => setF(p => ({ ...p, phone: e.target.value }))} placeholder={t('10-digit mobile number')} />
-            </label>
-            <label className="relative block">
-              <span className="sr-only">{t('Your location')}</span>
-              <MapPin className="pointer-events-none absolute top-1/2 left-3.5 size-5 -translate-y-1/2 text-slate-400" />
-              <input className={field} list="lead-districts" value={f.location} onChange={e => setF(p => ({ ...p, location: e.target.value }))} placeholder={t('Your city / area, e.g. Lucknow')} />
-              <datalist id="lead-districts">{UP_DISTRICTS.map(d => <option key={d} value={d} />)}</datalist>
-            </label>
+            <div>
+              <label htmlFor="lead-name" className={label}>{t('Your name')}</label>
+              <div className="relative">
+                <User className="pointer-events-none absolute top-1/2 left-3.5 size-5 -translate-y-1/2 text-slate-400" />
+                <input id="lead-name" className={field} autoComplete="name" value={f.name} onChange={e => setF(p => ({ ...p, name: e.target.value }))} placeholder={t('e.g. Rahul Sharma')} />
+              </div>
+            </div>
+            <div>
+              <label htmlFor="lead-phone" className={label}>{t('Mobile number')}</label>
+              <div className="relative">
+                <Phone className="pointer-events-none absolute top-1/2 left-3.5 size-5 -translate-y-1/2 text-slate-400" />
+                <input id="lead-phone" className={field} type="tel" inputMode="numeric" maxLength={10} autoComplete="tel-national" value={f.phone} onChange={e => setF(p => ({ ...p, phone: e.target.value }))} placeholder={t('e.g. 9876543210')} />
+              </div>
+            </div>
+            <div>
+              <label htmlFor="lead-loc" className={label}>{t('Your location')}</label>
+              <div className="relative">
+                <MapPin className="pointer-events-none absolute top-1/2 left-3.5 size-5 -translate-y-1/2 text-slate-400" />
+                <input id="lead-loc" className={field} list="lead-districts" value={f.location} onChange={e => setF(p => ({ ...p, location: e.target.value }))} placeholder={t('e.g. Gomti Nagar, Lucknow')} />
+                <datalist id="lead-districts">{UP_DISTRICTS.map(d => <option key={d} value={d} />)}</datalist>
+              </div>
+            </div>
             {err && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm font-semibold text-red-700">{err}</p>}
             <button type="submit" disabled={busy} className="w-full rounded-xl bg-saffron py-3.5 text-[16px] font-extrabold text-ink shadow-md transition hover:bg-saffron-2 disabled:opacity-60">
               {t(busy ? 'Sending…' : 'Login')}
