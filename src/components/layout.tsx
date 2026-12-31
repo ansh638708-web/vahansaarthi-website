@@ -25,6 +25,7 @@ export function Logo({ light = false }: { light?: boolean }) {
 }
 
 const LINKS = [
+  { to: '/', label: 'Home' },
   { to: '/#services', label: 'Services' },
   { to: '/car-cleaning', label: 'Car cleaning' },
   { to: '/learn-driving', label: 'Learn driving' },
@@ -51,7 +52,7 @@ export function Navbar() {
       <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 md:px-6">
         <Link to="/" className="mr-auto" aria-label={`${SITE.name} home`} onClick={() => setOpen(false)}><Logo /></Link>
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
-          {LINKS.map(l => <Link key={l.to} to={l.to} className={linkCls}>{t(l.label)}</Link>)}
+          {LINKS.map(l => <Link key={l.to} to={l.to} onClick={() => { if (l.to === '/') window.scrollTo({ top: 0, behavior: 'smooth' }); }} className={linkCls}>{t(l.label)}</Link>)}
           <NavLink to="/driver" className={({ isActive }) => `${linkCls} ${isActive ? 'bg-sky-soft text-ink' : ''}`}>{t("Driver login")}</NavLink>
         </nav>
         <LangToggle />
@@ -62,7 +63,7 @@ export function Navbar() {
       </div>
       {open && (
         <nav className="border-t border-slate-200 bg-white px-4 pb-4 lg:hidden" aria-label="Mobile">
-          {LINKS.map(l => <Link key={l.to} to={l.to} onClick={() => setOpen(false)} className="block border-b border-slate-100 py-3 font-medium text-slate-700">{t(l.label)}</Link>)}
+          {LINKS.map(l => <Link key={l.to} to={l.to} onClick={() => { setOpen(false); if (l.to === '/') window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="block border-b border-slate-100 py-3 font-medium text-slate-700">{t(l.label)}</Link>)}
           <Link to="/driver" onClick={() => setOpen(false)} className="block border-b border-slate-100 py-3 font-medium text-slate-700">{t("Driver login / register")}</Link>
           <Link to="/book" onClick={() => setOpen(false)} className="mt-3 block rounded-xl bg-saffron py-3 text-center font-bold text-ink">{t("Book a driver")}</Link>
         </nav>

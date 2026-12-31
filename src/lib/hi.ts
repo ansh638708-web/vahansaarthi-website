@@ -218,6 +218,7 @@ export const HI: Record<string, string> = {
   "Book driving lessons": "ड्राइविंग क्लास बुक करें",
   "Share the details and we will call you to confirm.": "जानकारी दें, हम कॉल करके पक्का करेंगे।",
   "Service": "सेवा",
+  "Home": "होम",
   "Your name": "आपका नाम",
   "Full name": "पूरा नाम",
   "Mobile number": "मोबाइल नंबर",
